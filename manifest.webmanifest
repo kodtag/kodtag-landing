@@ -5,7 +5,7 @@
   "display": "standalone",
   "background_color": "#ffffff",
   "theme_color": "#ffffff",
-  "description": "Kodtag — Dijitali Yöneten Akıl",
+  "description": "Kodtag",
   "icons": [
     {
       "src": "/assets/images/icon-192.png",
