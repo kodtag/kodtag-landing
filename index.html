@@ -545,6 +545,41 @@
       .kt-footer { padding: 8px; }
       .kt-btn { min-width: 67px; padding: 7px 8px; }
       .kt-footer-left { font-size: 9px; }
+
+      /* Mobile-only fix for the Kodtag metrics table */
+      .metrics-table {
+        width: 100%;
+        table-layout: fixed;
+      }
+
+      .metrics-table th:nth-child(1),
+      .metrics-table td:nth-child(1) {
+        width: 30%;
+        min-width: 0;
+        overflow-wrap: anywhere;
+      }
+
+      .metrics-table th:nth-child(2),
+      .metrics-table td:nth-child(2) {
+        width: 24%;
+        min-width: 0;
+        white-space: normal;
+        overflow-wrap: anywhere;
+      }
+
+      .metrics-table th:nth-child(3),
+      .metrics-table td:nth-child(3) {
+        width: 46%;
+        min-width: 0;
+        overflow-wrap: anywhere;
+      }
+
+      .metrics-table .score-chip {
+        max-width: 100%;
+        box-sizing: border-box;
+        white-space: normal;
+        overflow-wrap: anywhere;
+      }
     }
 
     @media (prefers-reduced-motion: reduce) {
