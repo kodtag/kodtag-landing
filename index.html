@@ -1,31 +1,36 @@
+
 <!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Kodtag — Coming Soon</title>
-  <meta name="description" content="Kodtag — exploring AI &amp; knowledge" />
+
+  <title>Kodtag — Epistemic Technology for Reliable AI Systems</title>
+
+  <meta name="description" content="Building epistemic technology for reliable AI systems." />
   <meta name="robots" content="index,follow,max-image-preview:large" />
 
   <!-- Canonical -->
-  <link rel="canonical" href="https://kodtag.com/" />
+  <link rel="canonical" href="https://kodtag.io/" />
 
   <!-- Open Graph -->
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://kodtag.com/">
-  <meta property="og:title" content="Kodtag — Coming Soon">
-  <meta property="og:description" content="Compact, fast, and scalable. Coming soon.">
-  <meta property="og:image" content="https://kodtag.com/assets/images/og-image.jpg">
+  <meta property="og:url" content="https://kodtag.io/">
+  <meta property="og:title" content="Kodtag — Epistemic Technology for Reliable AI Systems">
+  <meta property="og:description" content="Building epistemic technology for reliable AI systems.">
+  <meta property="og:image" content="https://kodtag.io/assets/images/og-image.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Kodtag Logo">
   <meta property="og:site_name" content="Kodtag">
   <meta property="og:locale" content="en_US">
 
-  <!-- Twitter -->
+  <!-- Twitter / X -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Kodtag — Coming Soon">
-  <meta name="twitter:description" content="Compact, fast, and scalable. Coming soon.">
-  <meta name="twitter:image" content="https://kodtag.com/assets/images/og-image.jpg">
+  <meta name="twitter:title" content="Kodtag — Epistemic Technology for Reliable AI Systems">
+  <meta name="twitter:description" content="Building epistemic technology for reliable AI systems.">
+  <meta name="twitter:image" content="https://kodtag.io/assets/images/og-image.jpg">
+  <meta name="twitter:image:alt" content="Kodtag Logo">
   <meta name="twitter:site" content="@kodtag">
 
   <!-- Favicons / PWA -->
@@ -36,90 +41,130 @@
   <link rel="manifest" href="/manifest.webmanifest">
   <meta name="theme-color" content="#ffffff">
 
-  <!-- Structured Data -->
+  <!-- Structured Data: Organization -->
   <script type="application/ld+json">
   {
-    "@context":"https://schema.org",
-    "@type":"Organization",
-    "name":"Kodtag",
-    "url":"https://kodtag.com/",
-    "logo":"https://kodtag.com/assets/images/icon.svg"
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "@id": "https://kodtag.io/#organization",
+    "name": "Kodtag",
+    "url": "https://kodtag.io/",
+    "logo": "https://kodtag.io/assets/images/icon.svg",
+    "description": "Building epistemic technology for reliable AI systems.",
+    "foundingDate": "2025",
+    "sameAs": [
+      "https://www.linkedin.com/company/kodtag/",
+      "https://github.com/kodtag"
+    ]
   }
   </script>
+
+  <!-- Structured Data: WebSite -->
   <script type="application/ld+json">
   {
-    "@context":"https://schema.org",
-    "@type":"WebSite",
-    "name":"Kodtag",
-    "url":"https://kodtag.com/",
-    "potentialAction": {
-      "@type":"SearchAction",
-      "target":"https://kodtag.com/?q={search_term_string}",
-      "query-input":"required name=search_term_string"
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": "https://kodtag.io/#website",
+    "name": "Kodtag",
+    "url": "https://kodtag.io/",
+    "description": "Building epistemic technology for reliable AI systems.",
+    "inLanguage": "en",
+    "publisher": {
+      "@id": "https://kodtag.io/#organization"
     }
   }
   </script>
 
- <style>
+  <!-- Styles -->
+  <style>
     :root{
       --bg: #ffffff;
       --fg: #000000;
       --muted: #666666;
       --maxw: 1080px;
     }
+
     html,body{
       height:100%;
       margin:0;
       background:var(--bg);
       color:var(--fg);
-      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Inter, Helvetica, Arial;
+      font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Inter,Helvetica,Arial;
       -webkit-text-size-adjust:100%;
       text-rendering:optimizeLegibility;
     }
+
     .wrap{
       min-height:100svh;
-      display:flex; flex-direction:column;
-      align-items:center; justify-content:center;
-      text-align:center; gap:24px;
+      box-sizing:border-box;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+      gap:24px;
       padding:24px;
-      max-width:var(--maxw); margin:0 auto;
+      max-width:var(--maxw);
+      margin:0 auto;
     }
+
     .brand{
       display:block;
-      width:260px; height:260px;     /* LOGO büyütüldü */
+      width:260px;
+      height:260px;
+      max-width:100%;
       object-fit:contain;
     }
+
     h1{
       margin:8px 0 0;
       font-weight:700;
       letter-spacing:.2px;
-      font-size:clamp(16px, 3.2vw, 28px);  /* Coming Soon küçültüldü */
+      font-size:clamp(16px,3.2vw,28px);
     }
+
     p{
       margin:0;
       color:var(--muted);
-      font-size:clamp(13px, 3vw, 18px);
+      font-size:clamp(13px,3vw,18px);
       line-height:1.6;
     }
+
     .foot{
-      position:fixed; left:0; right:0; bottom:max(12px, env(safe-area-inset-bottom));
-      text-align:center; color:#8f8f8f; font-size:12px; opacity:.75;
+      position:fixed;
+      left:0;
+      right:0;
+      bottom:max(12px,env(safe-area-inset-bottom));
+      text-align:center;
+      color:#8f8f8f;
+      font-size:12px;
+      opacity:.75;
       padding:0 12px;
     }
   </style>
 </head>
+
 <body>
+
   <main class="wrap" role="main" aria-labelledby="title-coming-soon">
+
     <img
       src="/assets/images/logo.jpg"
       alt="Kodtag Logo"
       class="brand"
-      width="260" height="260"
-      decoding="async" fetchpriority="high"
+      width="260"
+      height="260"
+      decoding="async"
+      fetchpriority="high"
     />
-    <h1 id="title-coming-soon"> Coming Soon...</h1>
+
+    <h1 id="title-coming-soon">Coming Soon...</h1>
+
     <p>Building epistemic technology for reliable AI systems.</p>
+
   </main>
-  <div class="foot">© 2025-2026 Kodtag™</div>
+
+  <div class="foot">© 2025–2026 Kodtag™</div>
+
 </body>
 </html>
