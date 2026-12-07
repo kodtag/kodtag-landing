@@ -1,4 +1,3 @@
-
 <!doctype html>
 <html lang="en">
 <head>
@@ -75,7 +74,7 @@
   }
   </script>
 
-  <!-- Styles -->
+  <!-- Original page styles: retained -->
   <style>
     :root{
       --bg: #ffffff;
@@ -142,10 +141,421 @@
       padding:0 12px;
     }
   </style>
+
+  <!-- Kodtag Explorer: isolated styles; original page styles above are unchanged -->
+  <style>
+    :root {
+      --teal: #79c8c4;
+      --teal-dark: #276e69;
+      --teal-pale: #e6f4f1;
+    }
+
+/* Modal shell */
+    .kt-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: grid;
+      place-items: center;
+      padding: 18px;
+      background: rgba(14, 23, 19, .48);
+      backdrop-filter: blur(3px);
+    }
+
+    .kt-overlay[hidden] { display: none; }
+
+    .kt-window {
+      width: min(470px, calc(100vw - 28px));
+      max-height: min(78svh, 720px);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      color: #101714;
+      background: var(--teal);
+      border: 3px solid #111;
+      box-shadow: var(--shadow);
+      font-family: "Courier New", "Lucida Console", monospace;
+      transition: width .18s ease;
+    }
+
+    .kt-window.wide {
+      width: min(930px, calc(100vw - 28px));
+      max-height: 88svh;
+    }
+
+    .kt-titlebar {
+      flex: 0 0 auto;
+      min-height: 39px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 7px 10px;
+      color: #eaffff;
+      background: #173f3d;
+      border-bottom: 2px solid #111;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .06em;
+    }
+
+    .kt-titlebar-left { display: flex; align-items: center; gap: 9px; }
+
+    .kt-window-mark {
+      width: 12px;
+      height: 12px;
+      display: inline-block;
+      background: #80d9d1;
+      border: 2px solid #071d1b;
+      box-shadow: 2px 2px 0 #071d1b;
+    }
+
+    .kt-close {
+      width: 25px;
+      height: 23px;
+      padding: 0;
+      border: 2px solid #071d1b;
+      background: #79c8c4;
+      color: #071d1b;
+      cursor: pointer;
+      font-family: inherit;
+      font-weight: 900;
+      line-height: 1;
+    }
+
+    .kt-progress {
+      flex: 0 0 auto;
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 8px 12px;
+      border-bottom: 1px solid rgba(0,0,0,.24);
+      color: #174542;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .04em;
+    }
+
+    .kt-content {
+      min-height: 0;
+      overflow: auto;
+      padding: 17px;
+      background: #dff1ed;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 13px;
+      line-height: 1.55;
+    }
+
+    .kt-content h1, .kt-content h2, .kt-content h3, .kt-content h4 {
+      color: #15231e;
+      line-height: 1.25;
+    }
+
+    .kt-content h1 { margin: 4px 0 10px; font-size: 23px; }
+    .kt-content h2 { margin: 0 0 10px; font-size: 19px; }
+    .kt-content h3 { margin: 18px 0 7px; font-size: 15px; }
+    .kt-content h4 { margin: 14px 0 5px; font-size: 13px; }
+
+    .kt-content p { margin: 7px 0 11px; }
+    .kt-content a { color: #155f89; text-decoration: underline; text-underline-offset: 2px; }
+    .kt-content a:hover { color: #0b405e; }
+
+    .kt-eyebrow {
+      margin: 0 0 7px;
+      color: #286b65;
+      font-family: "Courier New", monospace;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .09em;
+    }
+
+    .kt-intro-copy {
+      max-width: 39em;
+      color: #35443d;
+      font-size: 14px;
+    }
+
+    .kt-note {
+      margin-top: 15px;
+      padding: 9px 11px;
+      border-left: 3px solid #397f78;
+      background: rgba(255,255,255,.58);
+      color: #43524b;
+      font-size: 11px;
+    }
+
+    /* Facebook-like sample post */
+    .social-card {
+      overflow: hidden;
+      border: 1px solid #d4d9df;
+      border-radius: 7px;
+      background: #fff;
+      color: #1c1e21;
+      font-family: Arial, Helvetica, sans-serif;
+      box-shadow: 0 2px 7px rgba(0,0,0,.08);
+    }
+
+    .social-topbar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 11px;
+      background: #1877f2;
+      color: white;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: -.02em;
+    }
+
+    .social-f {
+      width: 20px;
+      height: 20px;
+      display: inline-grid;
+      place-items: end center;
+      border-radius: 3px;
+      background: white;
+      color: #1877f2;
+      font-family: Arial, sans-serif;
+      font-size: 20px;
+      line-height: 20px;
+      font-weight: 800;
+    }
+
+    .social-post { padding: 13px 14px 10px; }
+
+    .social-user {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin-bottom: 12px;
+    }
+
+    .social-avatar {
+      width: 35px;
+      height: 35px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: #e6edf5;
+      color: #4b5b6d;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .social-user-name { font-size: 13px; font-weight: 700; }
+    .social-meta { margin-top: 2px; color: #65676b; font-size: 10px; }
+    .social-copy { font-size: 13px; line-height: 1.48; }
+    .social-copy strong { display: block; margin-bottom: 7px; font-size: 16px; }
+    .social-reactions {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 13px;
+      padding-top: 9px;
+      border-top: 1px solid #e4e6eb;
+      color: #65676b;
+      font-size: 11px;
+    }
+
+    .social-disclaimer {
+      margin-top: 9px;
+      color: #4d6258;
+      font-family: "Courier New", monospace;
+      font-size: 10px;
+    }
+
+    /* Report */
+    .report-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px 13px;
+      padding: 10px 11px;
+      border: 1px solid #bfd3cb;
+      background: #f5fbf8;
+      font-family: "Courier New", monospace;
+      font-size: 10px;
+    }
+
+    .report-meta strong { color: #145f3c; font-size: 12px; }
+
+    .tag-row { margin-top: 8px; color: #547168; font-size: 10px; }
+
+    .verdict {
+      margin: 12px 0;
+      padding: 11px 12px;
+      border-left: 4px solid #a52d2d;
+      background: #fff2f0;
+    }
+
+    .verdict strong { color: #982626; }
+
+    .report-section {
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px solid #bfd3cb;
+    }
+
+    .report-table-wrap { width: 100%; overflow-x: auto; }
+
+    .report-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: rgba(255,255,255,.62);
+      font-size: 11px;
+      line-height: 1.45;
+    }
+
+    .report-table th, .report-table td {
+      padding: 8px;
+      border: 1px solid #c9d8d1;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .report-table th {
+      background: #c9e4dc;
+      color: #203c32;
+      font-weight: 700;
+    }
+
+    .report-table td:first-child { min-width: 150px; font-weight: 600; }
+    .metrics-table td:first-child { min-width: 125px; }
+    .metrics-table td:nth-child(2) { min-width: 75px; white-space: nowrap; font-weight: 700; }
+
+    .score-chip {
+      display: inline-block;
+      padding: 2px 6px;
+      border: 1px solid #b7cfc3;
+      background: #f7fbf8;
+      color: #1d5138;
+      font-family: "Courier New", monospace;
+      font-weight: 700;
+    }
+
+    .edk-box {
+      margin-top: 9px;
+      padding: 12px;
+      border: 1px solid #b8cfc4;
+      background: #f5fbf7;
+    }
+
+    .edk-value {
+      margin: 4px 0;
+      color: #8c2525;
+      font-family: "Courier New", monospace;
+      font-size: 25px;
+      font-weight: 800;
+    }
+
+    .low-risk { color: #176b43; font-weight: 700; }
+    .high-risk { color: #a52d2d; font-weight: 700; }
+
+    .source-list { padding-left: 18px; }
+    .source-list li { margin: 7px 0; }
+
+    .headline-box {
+      padding: 11px 12px;
+      border: 1px solid #b8cfc4;
+      background: #f5fbf7;
+      font-weight: 650;
+    }
+
+    .kt-footer {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-top: 2px solid #111;
+      background: #79c8c4;
+      font-family: "Courier New", monospace;
+    }
+
+    .kt-footer-left {
+      color: #174542;
+      font-size: 10px;
+      font-weight: 700;
+    }
+
+    .kt-actions { display: flex; gap: 7px; }
+
+    .kt-btn {
+      min-width: 78px;
+      padding: 8px 11px;
+      border: 2px solid #111;
+      background: #173f3d;
+      color: #efffff;
+      cursor: pointer;
+      font-family: "Courier New", monospace;
+      font-size: 10px;
+      font-weight: 700;
+      box-shadow: 2px 2px 0 #111;
+    }
+
+    .kt-btn.secondary {
+      background: #dff1ed;
+      color: #14231e;
+    }
+
+    .kt-btn:disabled {
+      cursor: not-allowed;
+      opacity: .45;
+      box-shadow: none;
+    }
+
+    .plugin-panel {
+      padding: 15px;
+      border: 1px solid #b8cfc4;
+      background: #f5fbf7;
+    }
+
+    .plugin-status {
+      display: inline-block;
+      margin: 8px 0;
+      padding: 4px 7px;
+      border: 1px solid #b98a40;
+      background: #fff6e6;
+      color: #80550e;
+      font-family: "Courier New", monospace;
+      font-size: 10px;
+      font-weight: 700;
+    }
+
+    .plugin-link-placeholder {
+      display: inline-block;
+      margin-top: 9px;
+      padding: 9px 12px;
+      border: 1px solid #7e9388;
+      background: #e8efeb;
+      color: #526159;
+      font-family: "Courier New", monospace;
+      font-size: 10px;
+      cursor: not-allowed;
+    }
+
+    @media (max-width: 620px) {
+      .kt-overlay { padding: 10px; }
+      .kt-window { width: calc(100vw - 20px); max-height: 84svh; }
+      .kt-window.wide { width: calc(100vw - 20px); max-height: 92svh; }
+      .kt-content { padding: 12px; font-size: 12px; }
+      .kt-content h1 { font-size: 20px; }
+      .report-table { font-size: 10px; }
+      .report-table th, .report-table td { padding: 6px; }
+      .kt-footer { padding: 8px; }
+      .kt-btn { min-width: 67px; padding: 7px 8px; }
+      .kt-footer-left { font-size: 9px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; }
+    }
+  </style>
 </head>
 
 <body>
 
+  <!-- Original Coming Soon page: retained unchanged -->
   <main class="wrap" role="main" aria-labelledby="title-coming-soon">
 
     <img
@@ -165,6 +575,536 @@
   </main>
 
   <div class="foot">© 2025–2026 Kodtag™</div>
+
+  <!-- Kodtag Explorer modal -->
+  <div class="kt-overlay" id="kt-overlay" hidden>
+    <section class="kt-window" id="kt-window" role="dialog" aria-modal="true" aria-labelledby="kt-window-title">
+      <header class="kt-titlebar">
+        <div class="kt-titlebar-left">
+          <span class="kt-window-mark" aria-hidden="true"></span>
+          <span id="kt-window-title">KODTAG // EXPLORER</span>
+        </div>
+        <button class="kt-close" id="kt-close" type="button" aria-label="Close">X</button>
+      </header>
+      <div class="kt-progress">
+        <span id="kt-stage-name">INTRODUCTION</span>
+        <span id="kt-stage-count">01 / 04</span>
+      </div>
+      <main class="kt-content" id="kt-content" tabindex="0"></main>
+      <footer class="kt-footer">
+        <span class="kt-footer-left" id="kt-footer-label">KODTAG INTERACTIVE PREVIEW</span>
+        <div class="kt-actions">
+          <button class="kt-btn secondary" id="kt-back" type="button">BACK</button>
+          <button class="kt-btn" id="kt-next" type="button">NEXT →</button>
+        </div>
+      </footer>
+    </section>
+  </div>
+
+  <!-- Kodtag Explorer: self-contained JavaScript -->
+  <script>
+  (() => {
+    "use strict";
+
+    const SOURCES = {
+      pnas: "https://www.pnas.org/doi/full/10.1073/pnas.98.2.676",
+      brainfacts: "https://www.brainfacts.org/thinking-sensing-and-behaving/thinking-and-awareness/2010/10-percent-myth",
+      basel: "https://www.unibas.ch/en/News-Events/Uni-Nova/Uni-Nova-148/Uni-Nova-148-Fact-check-do-we-only-use-10-percent-of-our-brain-neuroscience.html"
+    };
+
+    const SCORES = {
+      GE: 0.97,
+      Y: 0.10,
+      G: 0.05,
+      O: 0.05,
+      A: 0.05,
+      F: 0.65,
+      R: 0.15,
+      M: 0.70,
+      ZPS: 0.15
+    };
+
+    // EDK is calculated in JavaScript from the existing Kodtag metric values.
+    // The formula is intentionally not displayed to visitors.
+    const EDK = ((SCORES.O + SCORES.A) / 2) *
+      (1 - SCORES.M) *
+      (1 - SCORES.R) *
+      (1 - SCORES.F);
+
+    const I18N = {
+      en: {
+        siteTitle: "Coming Soon...",
+        siteSubtitle: "Building epistemic technology for reliable AI systems.",
+        launcher: "Explore Kodtag",
+        stageNames: ["INTRODUCTION", "SOCIAL MEDIA POST", "KODTAG ASSESSMENT", "COMING SOON"],
+        next: "NEXT →",
+        back: "← BACK",
+        close: "CLOSE",
+        finish: "FINISH",
+        introEyebrow: "KODTAG™ / INTERACTIVE INTRODUCTION",
+        introTitle: "Examine information. Understand its context.",
+        introText: "Kodtag is an epistemic assessment framework for examining claims through structured dimensions such as reliability, evidence, uncertainty, context and potential impact.",
+        introNote: "This short demonstration uses a fictional social media post to show how the assessment framework approaches a claim. It is an illustrative preview, not an automated fact-checking service.",
+        postEyebrow: "A SOCIAL MEDIA EXAMPLE",
+        facebook: "facebook",
+        user: "Social Media User",
+        publicPost: "Public post · 12 minutes ago",
+        postTitle: "We only use 10% of our brain!",
+        postText: "People use only 10% of their brains. With the right exercises, the unused 90% can be activated and your mental capacity multiplied. Share this with your friends!",
+        postActions: "Like     Comment     Share",
+        fictional: "Illustrative post. Not a real account, person or publication.",
+        reportEyebrow: "KODTAG // EPISTEMIC ASSESSMENT",
+        confidenceLabel: "Confidence Index",
+        code: "[Code] KDT-20261207-10B",
+        direction: "[DIRECTION] Neuroscientific accuracy and headline framing",
+        tags: "#Neuroscience  #Neuromyth  #Neuroplasticity",
+        verdictTitle: "Kodtag verdict — False and misleading",
+        verdictText: "The claim that people use only 10% of their brains conflicts with neuroimaging findings. The promise to “activate the remaining 90%” rests on this false premise. The headline also leaves unclear which method is meant, what would be measured and what result is expected.",
+        brainTitle: "What do brain scans actually show?",
+        brainText: "In an fMRI experiment, the regions that stand out vary with the task being performed. The absence of a marked increase in one region during a task does not mean that the region is inactive at rest. PET measurements show metabolic activity in different brain regions even when a person is awake and resting with their eyes closed. Learning can change the brain's structure and the way its networks function. This capacity to adapt is called neuroplasticity.",
+        claimsTitle: "Claims and evidence",
+        claimHeader: "Claim",
+        evidenceHeader: "What the evidence supports",
+        claimOne: "People use only 10% of their brains.",
+        evidenceOne: "Contradicted by findings. Different tasks engage different regions, and brain activity continues during rest.",
+        claimTwo: "The remaining 90% can be activated with the right methods.",
+        evidenceTwo: "The premise is false and the promised method is unsupported. Evidence does not support the idea of a fixed, dormant 90% waiting to be switched on. No specific method is identified, so a separate effect claim cannot be tested.",
+        metricsTitle: "Kodtag metrics",
+        metricsIntro: "Scores apply only to the two-sentence post shown above. They are qualitative assessments as of 7 December 2026. GE is the confidence index of this assessment. [Code] identifies the item; [Direction] identifies the assessment perspective.",
+        metricHeader: "Dimension",
+        scoreHeader: "Score",
+        reasonHeader: "Rationale",
+        metricRows: [
+          ["Y · Interpretation value", "0.10", "The terms “use the brain” and “activate” are not defined."],
+          ["G · Realism", "0.05", "The premise of a fixed, unused 90% conflicts with findings on task-related and resting brain activity."],
+          ["O · Objectivity / accuracy", "0.05", "The central 10% claim conflicts with scientific findings."],
+          ["A · Academic quality", "0.05", "No measurement definition, study or data is provided for the percentages."],
+          ["F · Filtering score", "0.65", "Omitting resting activity and task-related regional differences can lead readers to believe that most of the brain is constantly dormant."],
+          ["R · Risk index", "0.15", "The headline may encourage trust in unsupported brain-enhancement promises."],
+          ["M · Manipulation potential", "0.70", "Precise percentages create an impression of measurement. “The right methods” promises a solution without testable detail."],
+          ["ZPS · Harm potential", "0.15 · Low estimated risk", "Potential harm includes false expectations and spending time or money on methods whose effects have not been demonstrated."]
+        ],
+        edkTitle: "EDK · Ethical Value Coefficient",
+        edkInterpretation: "Ethically weak. The central false claim and unsupported promise produce a low score under the Kodtag protocol. This classification is a qualitative assessment of the post's presentation.",
+        etTitle: "ET · The hidden assumption",
+        etText: "The post assumes that the brain is divided into two fixed parts: one used and one unused. It also implies that more activation necessarily produces better mental performance. The observable bias is that a text framed as a scientific fact leads the reader toward a self-improvement promise. The author's intent and any commercial connection cannot be determined from the post alone.",
+        critiqueTitle: "Self-critique and source independence",
+        critiqueText: "This assessment is limited to the post. The original publication and the method being promoted are not identified, so they could not be examined. Assessing a specific method would require a study that describes the intervention, measured outcome and comparison group. The three sources below have different roles: the PET paper provides primary measurements; the other two explain the evidence.",
+        sourcesTitle: "Sources",
+        sourceOne: "Raichle et al., PNAS (2001) — Primary research. The abstract and methods discuss PET measurements during awake rest.",
+        sourceTwo: "BrainFacts / Society for Neuroscience (2010) — Explains the 10% myth and task-dependent regional activity.",
+        sourceThree: "University of Basel, UNI NOVA (2026) — Expert explanation of learning-related changes in the context of neuroplasticity.",
+        headlineTitle: "A more evidence-faithful headline",
+        headlineText: "The claim that we use only 10% of our brains is false. The brain remains active at rest and changes through learning.",
+        demoCaveat: "The scores are qualitative model assessments, not clinically or experimentally calibrated measurements. Source links are provided for independent review.",
+        pluginEyebrow: "THE NEXT WAY TO EXPERIENCE KODTAG",
+        pluginTitle: "Kodtag for ChatGPT",
+        pluginText: "A limited-scope ChatGPT experience based on Kodtag's assessment methodology is coming soon.",
+        pluginNote: "The ChatGPT experience is a limited-scope introduction to the methodology. The independent Kodtag platform is a separate development initiative.",
+        approvalNote: "The official ChatGPT listing link will be added only after the required OpenAI review, approval and publication.",
+        approvalButton: "CHATGPT LINK AFTER APPROVAL",
+        finalFooter: "THANK YOU FOR EXPLORING KODTAG",
+        closeLabel: "Close the introduction"
+      },
+      tr: {
+        siteTitle: "Çok Yakında...",
+        siteSubtitle: "Güvenilir yapay zekâ sistemleri için epistemik teknoloji geliştiriyoruz.",
+        launcher: "Kodtag'ı Keşfet",
+        stageNames: ["TANITIM", "SOSYAL MEDYA PAYLAŞIMI", "KODTAG DEĞERLENDİRMESİ", "ÇOK YAKINDA"],
+        next: "İLERİ →",
+        back: "← GERİ",
+        close: "KAPAT",
+        finish: "TAMAMLA",
+        introEyebrow: "KODTAG™ / ETKİLEŞİMLİ TANITIM",
+        introTitle: "Bilgiyi incele. Bağlamını anla.",
+        introText: "Kodtag; iddiaları güvenilirlik, kanıt, belirsizlik, bağlam ve olası etki gibi yapılandırılmış boyutlar üzerinden incelemeyi amaçlayan epistemik bir değerlendirme çerçevesidir.",
+        introNote: "Bu kısa demonstrasyon, değerlendirme yaklaşımını göstermek için kurgusal bir sosyal medya paylaşımı kullanır. Otomatik bir doğrulama hizmeti değildir.",
+        postEyebrow: "SOSYAL MEDYA ÖRNEĞİ",
+        facebook: "facebook",
+        user: "Sosyal Medya Kullanıcısı",
+        publicPost: "Herkese açık paylaşım · 12 dakika önce",
+        postTitle: "Beynimizin yalnızca %10'unu kullanıyoruz!",
+        postText: "İnsanlar beyinlerinin yalnızca %10'unu kullanıyor. Doğru egzersizlerle kullanılmayan %90'ı aktive etmek ve zihinsel kapasitenizi katlamak mümkün. Bu bilgiyi arkadaşlarınızla paylaşın!",
+        postActions: "Beğen     Yorum Yap     Paylaş",
+        fictional: "Temsili paylaşım. Gerçek bir hesaba, kişiye veya yayına ait değildir.",
+        reportEyebrow: "KODTAG // EPİSTEMİK DEĞERLENDİRME",
+        confidenceLabel: "Güven Endeksi",
+        code: "[Kod] KDT-20261207-10B",
+        direction: "[YÖN] Nörobilimsel doğruluk ve başlık dili",
+        tags: "#Nörobilim  #Nöromit  #Nöroplastisite",
+        verdictTitle: "Kodtag hükmü — Yanlış ve yanıltıcı",
+        verdictText: "İnsanların beyinlerinin yalnızca %10'unu kullandığı iddiası nörogörüntüleme bulgularıyla çelişiyor. “Geri kalan %90'ı aktive etme” vaadi bu yanlış öncüle dayanıyor. Başlıkta ayrıca hangi yöntemin kastedildiği, neyin ölçüleceği ve nasıl bir sonuç beklendiği belirsiz.",
+        brainTitle: "Beyin görüntüleri gerçekte ne gösteriyor?",
+        brainText: "Bir fMRI deneyinde öne çıkan bölgeler, yapılan göreve göre değişir. Görev sırasında bir bölgede belirgin artış görülmemesi, o bölgenin dinlenme düzeyinde çalışmasıyla uyumludur. PET ölçümleri, kişi gözleri kapalı ve uyanık biçimde dinlenirken de beynin farklı bölgelerinde metabolik faaliyet olduğunu gösterir. Öğrenmeyle değişen şey ise beynin yapısı ve ağlarının işleyişidir. Bu uyum yeteneğine nöroplastisite denir.",
+        claimsTitle: "İddia ve kanıt",
+        claimHeader: "İddia",
+        evidenceHeader: "Kanıtın taşıdığı sonuç",
+        claimOne: "İnsanlar beyinlerinin yalnızca %10'unu kullanır.",
+        evidenceOne: "Bulgularla çelişiyor. Farklı görevler farklı bölgeleri devreye sokar ve dinlenme sırasında da beyin faaliyeti sürer.",
+        claimTwo: "Geri kalan %90 doğru yöntemlerle aktive edilebilir.",
+        evidenceTwo: "Temel varsayım yanlış, yöntem vaadi kanıtsız. Bulgular, açılmayı bekleyen sabit bir %90'lık bölüm varsayımını desteklemiyor. Belirli bir yöntem verilmediği için ayrı bir etki iddiası sınanamıyor.",
+        metricsTitle: "Kodtag metrikleri",
+        metricsIntro: "Puanlar yalnızca yukarıdaki iki cümlelik paylaşıma aittir ve 7 Aralık 2026 itibarıyla yapılan nitel değerlendirmelerdir. GE, değerlendirmenin güven endeksidir. [Kod] içerik kimliğini, [YÖN] inceleme açısını gösterir.",
+        metricHeader: "Boyut",
+        scoreHeader: "Puan",
+        reasonHeader: "Gerekçe",
+        metricRows: [
+          ["Y · Yorum değeri", "0,10", "“Beyni kullanmak” ve “aktive etmek” ifadelerini tanımlamıyor."],
+          ["G · Gerçekçilik", "0,05", "Kullanılmayı bekleyen sabit bir %90 varsayımı, görev ve dinlenme bulgularıyla uyuşmuyor."],
+          ["O · Nesnellik / doğruluk", "0,05", "Merkezdeki %10 iddiası bilimsel bulgularla çelişiyor."],
+          ["A · Akademik nitelik", "0,05", "Yüzdeler için ölçüm tanımı, çalışma veya veri sunulmuyor."],
+          ["F · Filtreleme skoru", "0,65", "Dinlenme faaliyeti ve görevler arasındaki bölgesel farklar dışarıda kalınca okur, beynin büyük bölümünün sürekli atıl olduğu sonucuna yönelebilir."],
+          ["R · Risk endeksi", "0,15", "Başlık, okurun kanıtsız beyin geliştirme vaatlerine güvenmesini kolaylaştırabilir."],
+          ["M · Manipülasyon potansiyeli", "0,70", "Kesin yüzdeler ölçülmüşlük izlenimi veriyor. “Doğru yöntemler” ifadesi, sınanabilir bir ayrıntı sunmadan çözüm vaat ediyor."],
+          ["ZPS · Zarar potansiyeli skoru", "0,15 · Düşük tahmini risk", "Olası zarar, yanlış beklenti ve etkisi gösterilmemiş yöntemlere zaman veya para harcanmasıdır."]
+        ],
+        edkTitle: "EDK · Etik Değer Katsayısı",
+        edkInterpretation: "Etik açıdan zayıf. Başlığın merkezindeki yanlış iddia ve kanıtsız vaat, Kodtag protokolünde düşük puan alıyor. Sınıf, paylaşımın sunumuna ilişkin nitel bir değerlendirmedir.",
+        etTitle: "ET · Eteğindeki Taş",
+        etText: "Paylaşım, beynin kullanılan ve kullanılmayan iki sabit parçaya ayrıldığını varsayıyor. Ayrıca daha fazla aktivitenin daha iyi zihinsel performans getireceğini ima ediyor. Gözlenebilen yanlılık, bilimsel bir soru gibi başlayan metnin okuru bir gelişim vaadine yöneltmesidir. Yazarın niyeti ve olası ticari bağlantısı yalnızca bu paylaşımdan belirlenemiyor.",
+        critiqueTitle: "Öz eleştiri ve kaynak bağımsızlığı",
+        critiqueText: "Değerlendirme paylaşımla sınırlıdır. Özgün yayın ve söz edilen yöntem belirtilmediği için bunları incelemek mümkün olmadı. Belirli bir yöntemi değerlendirmek için müdahalenin, ölçülen sonucun ve karşılaştırma grubunun açıklandığı bir çalışma gerekir. Aşağıdaki üç kaynağın rolleri farklıdır: PET makalesi birincil ölçüm sunar; diğer iki yayın bulguları açıklar.",
+        sourcesTitle: "Kaynaklar",
+        sourceOne: "Raichle ve arkadaşları, PNAS (2001) — Birincil araştırma. Uyanık dinlenme durumundaki PET ölçümlerini açıklar.",
+        sourceTwo: "BrainFacts / Society for Neuroscience (2010) — %10 mitini ve göreve göre değişen bölgesel faaliyeti ele alır.",
+        sourceThree: "Basel Üniversitesi, UNI NOVA (2026) — Öğrenmeyle ortaya çıkan değişimleri nöroplastisite bağlamında ele alır.",
+        headlineTitle: "Kanıta en sadık başlık",
+        headlineText: "Beynin yalnızca %10'unu kullandığımız iddiası yanlış. Beyin dinlenirken de çalışır ve öğrenmeyle değişir.",
+        demoCaveat: "Puanlar nitel değerlendirmelerdir; klinik veya deneysel olarak kalibre edilmiş ölçümler değildir. Kaynaklar bağımsız inceleme için verilmiştir.",
+        pluginEyebrow: "KODTAG'İ DENEYİMLEMENİN YENİ YOLU",
+        pluginTitle: "Kodtag for ChatGPT",
+        pluginText: "Kodtag değerlendirme metodolojisine dayanan, sınırlı kapsamlı ChatGPT deneyimi çok yakında.",
+        pluginNote: "ChatGPT deneyimi, metodolojiyi tanıtan sınırlı kapsamlı bir uygulamadır. Bağımsız Kodtag platformu ayrı bir geliştirme girişimidir.",
+        approvalNote: "Resmî ChatGPT listeleme bağlantısı yalnızca gerekli OpenAI incelemesi, onayı ve yayın işlemi tamamlandıktan sonra eklenecektir.",
+        approvalButton: "ONAY SONRASI CHATGPT BAĞLANTISI",
+        finalFooter: "KODTAG'I KEŞFETTİĞİNİZ İÇİN TEŞEKKÜRLER",
+        closeLabel: "Tanıtımı kapat"
+      }
+    };
+
+    const overlay = document.getElementById("kt-overlay");
+    const windowEl = document.getElementById("kt-window");
+    const content = document.getElementById("kt-content");
+    const stageName = document.getElementById("kt-stage-name");
+    const stageCount = document.getElementById("kt-stage-count");
+    const backButton = document.getElementById("kt-back");
+    const nextButton = document.getElementById("kt-next");
+    const closeButton = document.getElementById("kt-close");
+    const footerLabel = document.getElementById("kt-footer-label");
+
+    let language = "en";
+    let currentStage = 0;
+    let previousFocus = null;
+
+    const t = key => I18N[language][key];
+
+    function escapeHTML(value) {
+      return String(value).replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+      })[char]);
+    }
+
+    function detectFallbackLanguage() {
+      // Explicit local test override: add ?lang=tr or ?lang=en to the URL.
+      const params = new URLSearchParams(window.location.search);
+      const override = params.get("lang");
+      if (override === "tr" || override === "en") return override;
+      return "en";
+    }
+
+    async function detectLanguageByIP() {
+      const params = new URLSearchParams(window.location.search);
+      const override = params.get("lang");
+      if (override === "tr" || override === "en") return override;
+
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), 2500);
+
+      try {
+        const response = await fetch("https://ipapi.co/json/", {
+          method: "GET",
+          cache: "no-store",
+          referrerPolicy: "no-referrer",
+          signal: controller.signal
+        });
+
+        if (!response.ok) throw new Error("IP country lookup failed");
+
+        const data = await response.json();
+        if (!data || !data.country_code) throw new Error("Country code missing");
+
+        return String(data.country_code).toUpperCase() === "TR" ? "tr" : "en";
+      } catch (error) {
+        console.warn("Kodtag Explorer: country detection unavailable; defaulting to English.", error);
+        return detectFallbackLanguage();
+      } finally {
+        clearTimeout(timeout);
+      }
+    }
+
+    function formatScore(value) {
+      return new Intl.NumberFormat(language === "tr" ? "tr-TR" : "en-US", {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      }).format(value);
+    }
+
+    function formatEDK(value) {
+      return new Intl.NumberFormat(language === "tr" ? "tr-TR" : "en-US", {
+        minimumFractionDigits: 5,
+        maximumFractionDigits: 5
+      }).format(value);
+    }
+
+    function renderIntro() {
+      return `
+        <div class="kt-eyebrow">${t("introEyebrow")}</div>
+        <h1>${t("introTitle")}</h1>
+        <p class="kt-intro-copy">${t("introText")}</p>
+        <div class="kt-note">${t("introNote")}</div>
+      `;
+    }
+
+    function renderSocialPost() {
+      return `
+        <div class="kt-eyebrow">${t("postEyebrow")}</div>
+        <div class="social-card">
+          <div class="social-topbar">
+            <span class="social-f">f</span>
+            <span>${t("facebook")}</span>
+          </div>
+          <div class="social-post">
+            <div class="social-user">
+              <div class="social-avatar">S</div>
+              <div>
+                <div class="social-user-name">${t("user")}</div>
+                <div class="social-meta">${t("publicPost")}</div>
+              </div>
+            </div>
+            <div class="social-copy">
+              <strong>${t("postTitle")}</strong>
+              ${t("postText")}
+            </div>
+            <div class="social-reactions">
+              <span>♡  1.2K</span>
+              <span>${t("postActions")}</span>
+            </div>
+          </div>
+        </div>
+        <div class="social-disclaimer">${t("fictional")}</div>
+      `;
+    }
+
+    function renderMetricRows() {
+      return t("metricRows").map(row => `
+        <tr>
+          <td>${escapeHTML(row[0])}</td>
+          <td><span class="score-chip">${escapeHTML(row[1])}</span></td>
+          <td>${escapeHTML(row[2])}</td>
+        </tr>
+      `).join("");
+    }
+
+    function renderReport() {
+      const ge = formatScore(SCORES.GE);
+      const edk = formatEDK(EDK);
+
+      return `
+        <div class="kt-eyebrow">${t("reportEyebrow")}</div>
+        <div class="report-meta">
+          <span><strong>${ge} / 1</strong> · ${t("confidenceLabel")}</span>
+          <span>${t("code")}</span>
+          <span>${t("direction")}</span>
+        </div>
+        <div class="tag-row">${t("tags")}</div>
+
+        <div class="verdict">
+          <strong>${t("verdictTitle")}</strong>
+          <p>${t("verdictText")}
+            <a href="${SOURCES.brainfacts}" target="_blank" rel="noopener noreferrer">[BrainFacts]</a>
+          </p>
+        </div>
+
+        <section class="report-section">
+          <h3>${t("brainTitle")}</h3>
+          <p>${t("brainText")}
+            <a href="${SOURCES.pnas}" target="_blank" rel="noopener noreferrer">[PNAS]</a>
+          </p>
+        </section>
+
+        <section class="report-section">
+          <h3>${t("claimsTitle")}</h3>
+          <div class="report-table-wrap">
+            <table class="report-table">
+              <thead>
+                <tr><th>${t("claimHeader")}</th><th>${t("evidenceHeader")}</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>${t("claimOne")}</td><td>${t("evidenceOne")} <a href="${SOURCES.brainfacts}" target="_blank" rel="noopener noreferrer">[BrainFacts]</a></td></tr>
+                <tr><td>${t("claimTwo")}</td><td>${t("evidenceTwo")} <a href="${SOURCES.basel}" target="_blank" rel="noopener noreferrer">[University of Basel]</a></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="report-section">
+          <h3>${t("metricsTitle")}</h3>
+          <p>${t("metricsIntro")}</p>
+          <div class="report-table-wrap">
+            <table class="report-table metrics-table">
+              <thead>
+                <tr>
+                  <th>${t("metricHeader")}</th>
+                  <th>${t("scoreHeader")}</th>
+                  <th>${t("reasonHeader")}</th>
+                </tr>
+              </thead>
+              <tbody>${renderMetricRows()}</tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="report-section">
+          <h3>${t("edkTitle")}</h3>
+          <div class="edk-box">
+            <div class="edk-value">${edk} / 1</div>
+            <strong>${language === "tr" ? "Etik açıdan zayıf" : "Ethically weak"}</strong>
+            <p>${t("edkInterpretation")}</p>
+          </div>
+        </section>
+
+        <section class="report-section">
+          <h3>${t("etTitle")}</h3>
+          <p>${t("etText")}
+            <a href="${SOURCES.basel}" target="_blank" rel="noopener noreferrer">[University of Basel]</a>
+          </p>
+        </section>
+
+        <section class="report-section">
+          <h3>${t("critiqueTitle")}</h3>
+          <p>${t("critiqueText")}</p>
+        </section>
+
+        <section class="report-section">
+          <h3>${t("sourcesTitle")}</h3>
+          <ol class="source-list">
+            <li>${t("sourceOne")} <a href="${SOURCES.pnas}" target="_blank" rel="noopener noreferrer">A default mode of brain function — PNAS</a></li>
+            <li>${t("sourceTwo")} <a href="${SOURCES.brainfacts}" target="_blank" rel="noopener noreferrer">10 percent myth — BrainFacts</a></li>
+            <li>${t("sourceThree")} <a href="${SOURCES.basel}" target="_blank" rel="noopener noreferrer">Fact check — University of Basel</a></li>
+          </ol>
+        </section>
+
+        <section class="report-section">
+          <h3>${t("headlineTitle")}</h3>
+          <div class="headline-box">${t("headlineText")}</div>
+        </section>
+
+        <div class="kt-note">${t("demoCaveat")}</div>
+      `;
+    }
+
+    function renderPlugin() {
+      return `
+        <div class="kt-eyebrow">${t("pluginEyebrow")}</div>
+        <div class="plugin-panel">
+          <h1>${t("pluginTitle")}</h1>
+          <p>${t("pluginText")}</p>
+          <div class="plugin-status">COMING SOON</div>
+          <p>${t("pluginNote")}</p>
+          <div class="plugin-link-placeholder" aria-disabled="true">${t("approvalButton")}</div>
+          <div class="kt-note">${t("approvalNote")}</div>
+        </div>
+      `;
+    }
+
+    function render() {
+      const stages = [
+        renderIntro,
+        renderSocialPost,
+        renderReport,
+        renderPlugin
+      ];
+
+      content.innerHTML = stages[currentStage]();
+      content.scrollTop = 0;
+
+      stageName.textContent = t("stageNames")[currentStage];
+      stageCount.textContent = `${String(currentStage + 1).padStart(2, "0")} / 04`;
+
+      backButton.textContent = t("back");
+      backButton.hidden = currentStage === 0;
+
+      nextButton.textContent = currentStage === 3 ? t("finish") : t("next");
+      footerLabel.textContent = currentStage === 3 ? t("finalFooter") : "KODTAG INTERACTIVE PREVIEW";
+
+      windowEl.classList.toggle("wide", currentStage === 2);
+      closeButton.setAttribute("aria-label", t("closeLabel"));
+    }
+
+    function applyLanguage() {
+      document.documentElement.lang = language;
+      render();
+    }
+
+    function openExplorer() {
+      previousFocus = document.activeElement;
+      overlay.hidden = false;
+      document.body.style.overflow = "hidden";
+      closeButton.focus();
+    }
+
+    function closeExplorer() {
+      overlay.hidden = true;
+      document.body.style.overflow = "";
+      if (previousFocus && previousFocus !== document.body &&
+          typeof previousFocus.focus === "function") {
+        previousFocus.focus();
+      }
+    }
+
+    nextButton.addEventListener("click", () => {
+      if (currentStage < 3) {
+        currentStage += 1;
+        render();
+        content.focus();
+      } else {
+        closeExplorer();
+      }
+    });
+
+    backButton.addEventListener("click", () => {
+      if (currentStage > 0) {
+        currentStage -= 1;
+        render();
+        content.focus();
+      }
+    });
+
+    closeButton.addEventListener("click", closeExplorer);
+
+    overlay.addEventListener("click", event => {
+      if (event.target === overlay) closeExplorer();
+    });
+
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape" && !overlay.hidden) {
+        closeExplorer();
+      }
+    });
+
+    async function initialize() {
+      language = await detectLanguageByIP();
+      applyLanguage();
+      openExplorer();
+    }
+
+    initialize();
+  })();
+  </script>
 
 </body>
 </html>
